@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Qazaq Republic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(-45deg, #000, #111, #1a1a1a, #000);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    color: #111;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND PARTICLES */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* HEADER */
+header {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: #fff;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+        url("https://images.unsplash.com/photo-1520975869018-3bfa9a16d78b")
+        center/cover fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 64px;
+    color: #fff;
+    letter-spacing: 4px;
+}
+
+.hero p {
+    font-size: 22px;
+    color: #ddd;
+    margin: 20px 0;
+}
+
+.btn {
+    background: #fff;
+    color: #000;
+    padding: 15px 40px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+/* SECTIONS */
+section {
+    padding: 100px 40px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section h2 {
+    font-size: 42px;
+    margin-bottom: 50px;
+    color: #fff;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 35px;
+}
+
+.product {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    transition: 0.4s;
+}
+
+.product:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+
+.product img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.product:hover img {
+    transform: scale(1.1);
+}
+
+.product h3 {
+    margin: 15px 0 5px;
+}
+
+.product p {
+    font-weight: bold;
+}
+
+.product button {
+    margin-top: 15px;
+    padding: 14px;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product button:hover {
+    background: #222;
+}
+
+/* ABOUT & CONTACT */
+.about p, .contact p {
+    color: #ddd;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+/* CART STYLES - снизу */
+#cart-toggle {
+    position: fixed;
+    bottom: 10px;
+    right: 20px;
+    z-index: 2000;
+    background: #000;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#cart {
+    position: fixed;
+    bottom: -400px; /* скрыта изначально */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: rgba(0,0,0,0.9);
+    color: #fff;
+    border-radius: 12px 12px 0 0;
+    padding: 20px;
+    z-index: 1999;
+    transition: bottom 0.4s ease;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#cart.show {
+    bottom: 0;
+}
+
+#cart ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#cart li {
+    margin-bottom: 8px;
+}
+
+#cart li button {
+    background: red;
+    color: #fff;
+    border: none;
+    padding: 2px 6px;
+    margin-left: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+    <div class="logo">QAZAQ REPUBLIC</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- CART -->
+<div id="cart">
+    <h3>Корзина (<span id="cart-count">0</span>)</h3>
+    <ul id="cart-items"></ul>
+    <p id="cart-total">Итого: 0 ₸</p>
+</div>
+<div id="cart-toggle">Корзина 🛒</div>
+
+<section class="hero show" id="home">
+    <div>
+        <h1>Qazaq Republic</h1>
+        <p>Modern Kazakh streetwear brand</p>
+        <a href="#shop" class="btn">Shop Now</a>
+    </div>
+</section>
+
+<section id="shop">
+<h2>Our Collection</h2>
+<div class="products">
+
+<div class="product">
+<img src="https://qazaqrepublic.com/uploads/thumbs/120015000059jkindigob-2f62cfebea-067da975f412da5f253e7995f0d163f8.jpeg">
+<h3>Hoodie Jaqsy Kunder</h3>
+<p>29 990 ₸</p>
+<button>Add to cart</button>
+</div>
+
+<div class="product">
+<img src="https://qazaqrepublic.com/uploads/thumbs/120015000130sweatshirtbornqazaqb-2cd117b7c9-4b5778401e78521d6f180fded9cc8fd9.jpeg">
+<h3>T-Shirt BornQazaq</h3>
+<p>14 990 ₸</p>
+<button>Add to cart</button>
+</div>
+
+<div class="product">
+    <img src="https://qazaqrepublic.com/uploads/thumbs/120015000025bomberwqrblue-c810f4291a-dfeac0de8216e0decb13361dad097341.jpeg">
+    <h3>Bomber We Are Qr</h3>
+    <p>24 990 ₸</p>
+    <button>Add to cart</button>
+</div>
+
+<div class="product">
+<img src="https://qazaqrepublic.com/uploads/thumbs/botelke-blue-2-big-f3a64cfdff-306a3556aa5848d14174657af8d4bb14.jpeg">
+<h3>Botelke QR</h3>
+<p>8 500 ₸</p>
+<button>Add to cart</button>
+</div>
+
+<div class="product">
+<img src="https://qazaqrepublic.com/uploads/thumbs/dscf5272-fea5f24481-976eb01d1cab4aad0ffaba7e4eb68d57.jpeg">
+<h3>Cap Qazaq Republic</h3>
+<p>9 990 ₸</p>
+<button>Add to cart</button>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>About</h2>
+<p>
+Qazaq Republic — современный казахский streetwear-бренд,
+объединяющий национальную идентичность, свободу и современный стиль.
+</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact</h2>
+<p>Instagram: @qazaqrepublic</p>
+<p>Email: info@qazaqrepublic.kz</p>
+</section>
+
+<footer>
+<p>© 2025 Qazaq Republic</p>
+</footer>
+
+<script>
+/* SCROLL ANIMATION */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+    sections.forEach(section => {
+        if (section.getBoundingClientRect().top < window.innerHeight - 120) {
+            section.classList.add("show");
+        }
+    });
+});
+
+/* PARTICLES */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+    });
+}
+
+function animateParticles() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "rgba(255,255,255,0.4)";
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+window.onresize = () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+};
+
+/* CART FUNCTIONALITY */
+let cart = [];
+const cartCount = document.getElementById("cart-count");
+const cartItems = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+const cartElement = document.getElementById("cart");
+const cartToggle = document.getElementById("cart-toggle");
+
+document.querySelectorAll(".product button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const product = btn.parentElement;
+        const name = product.querySelector("h3").innerText;
+        const priceText = product.querySelector("p").innerText;
+        const price = parseInt(priceText.replace(/\s|₸/g, ""));
+
+        cart.push({name, price});
+        updateCart();
+    });
+});
+
+function updateCart() {
+    cartCount.innerText = cart.length;
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, i) => {
+        total += item.price;
+        const li = document.createElement("li");
+        li.innerHTML = `
+            ${item.name} - ${item.price.toLocaleString()} ₸ 
+            <button onclick="removeFromCart(${i})">X</button>
+        `;
+        cartItems.appendChild(li);
+    });
+
+    cartTotal.innerText = `Итого: ${total.toLocaleString()} ₸`;
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+/* Toggle cart */
+cartToggle.addEventListener("click", () => {
+    cartElement.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
+
